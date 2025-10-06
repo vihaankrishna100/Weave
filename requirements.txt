@@ -1,0 +1,220 @@
+# MindWeave Requirements & Setup Guide
+
+## System Requirements
+
+### Prerequisites
+- **Node.js**: Version 18.0 or higher
+- **Package Manager**: npm, yarn, or pnpm
+- **OpenAI Account**: For GPT-4 API access
+- **Firebase Account**: For Google Authentication
+- **Code Editor**: VS Code recommended
+
+### Browser Support
+- Chrome 90+
+- Firefox 90+
+- Safari 14+
+- Edge 90+
+
+## Required API Keys & Configuration
+
+### 1. OpenAI API Key
+**What you need:**
+- OpenAI account with API access
+- GPT-4 model access (required for the agents)
+- API key with sufficient credits
+
+**How to get it:**
+1. Go to https://platform.openai.com/
+2. Sign up or log in
+3. Navigate to API Keys section
+4. Create a new secret key
+5. Copy the key (starts with `sk-`)
+
+### 2. Firebase Configuration
+**What you need:**
+- Firebase project with Authentication enabled
+- Google Sign-In provider configured
+- Firebase config object values
+
+**How to get it:**
+1. Go to https://console.firebase.google.com/
+2. Create a new project or use existing
+3. Enable Authentication:
+   - Go to Authentication > Sign-in method
+   - Enable Google provider
+   - Add your domain to authorized domains
+4. Get config values:
+   - Go to Project Settings > General
+   - Scroll to "Your apps" section
+   - Copy the config object values
+
+## Environment Variables to Set
+
+Create a `.env.local` file in the root directory with these exact variables:
+
+```env
+# OpenAI Configuration
+OPENAI_API_KEY=sk-your-actual-openai-key-here
+
+# Firebase Configuration  
+NEXT_PUBLIC_FIREBASE_API_KEY=your-firebase-api-key
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your-project-id.firebaseapp.com
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=your-project-id
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your-project-id.appspot.com
+NEXT_PUBLIC_FIREBASE_SENDER_ID=your-sender-id-number
+NEXT_PUBLIC_FIREBASE_APP_ID=1:your-sender-id:web:your-app-id
+```
+
+## Step-by-Step Setup Instructions
+
+### Step 1: Install Dependencies
+```bash
+# If you have pnpm
+pnpm install
+
+# If you have npm
+npm install
+
+# If you have yarn
+yarn install
+```
+
+### Step 2: Create Environment File
+```bash
+# Copy the example file
+cp .env.example .env.local
+
+# Edit with your actual values
+nano .env.local
+# or
+code .env.local
+```
+
+### Step 3: Configure Firebase
+1. **Create Firebase Project:**
+   - Visit https://console.firebase.google.com/
+   - Click "Create a project"
+   - Follow the setup wizard
+
+2. **Enable Authentication:**
+   - In your Firebase project, go to "Authentication"
+   - Click "Get started"
+   - Go to "Sign-in method" tab
+   - Click on "Google" and enable it
+   - Add your domain (localhost for development)
+
+3. **Get Configuration:**
+   - Go to Project Settings (gear icon)
+   - Scroll to "Your apps" section
+   - If no app exists, click "Add app" and choose Web
+   - Copy the config values to your `.env.local`
+
+### Step 4: Configure OpenAI
+1. **Get API Key:**
+   - Visit https://platform.openai.com/api-keys
+   - Create new secret key
+   - Copy to your `.env.local` file
+
+2. **Verify Access:**
+   - Ensure you have GPT-4 model access
+   - Check your usage limits and billing
+
+### Step 5: Run Development Server
+```bash
+# Start the development server
+pnpm dev
+# or
+npm run dev
+# or
+yarn dev
+```
+
+### Step 6: Test the Application
+1. Open http://localhost:3000
+2. You should see the MindWeave welcome screen
+3. Click "Sign In with Google"
+4. Test a message like "I'm feeling stressed about school"
+5. Verify the AI agents respond appropriately
+
+## Deployment to Vercel
+
+### Step 1: Prepare Repository
+```bash
+# Initialize git (if not already done)
+git init
+git add .
+git commit -m "Initial MindWeave setup"
+
+# Push to GitHub
+git remote add origin https://github.com/yourusername/mindweave.git
+git push -u origin main
+```
+
+### Step 2: Deploy to Vercel
+1. **Connect Repository:**
+   - Go to https://vercel.com/
+   - Click "New Project"
+   - Import your GitHub repository
+
+2. **Add Environment Variables:**
+   - In Vercel dashboard, go to Settings > Environment Variables
+   - Add all variables from your `.env.local` file
+   - Make sure to add them for Production, Preview, and Development
+
+3. **Deploy:**
+   - Vercel will automatically build and deploy
+   - Your app will be live at your-project.vercel.app
+
+## What You Need to Input
+
+### Required Information Checklist:
+- [ ] OpenAI API key (starts with `sk-`)
+- [ ] Firebase API key 
+- [ ] Firebase Auth Domain (your-project.firebaseapp.com)
+- [ ] Firebase Project ID
+- [ ] Firebase Storage Bucket (your-project.appspot.com)
+- [ ] Firebase Messaging Sender ID (numbers)
+- [ ] Firebase App ID (1:numbers:web:alphanumeric)
+
+### Optional Customizations:
+- [ ] Update app title in `src/app/layout.tsx`
+- [ ] Modify crisis keywords in `src/lib/safety.ts`
+- [ ] Customize agent prompts in `src/lib/prompts.ts`
+- [ ] Add your support resources to safety card
+
+## Troubleshooting Common Issues
+
+### "Cannot find module" errors:
+```bash
+# Delete node_modules and reinstall
+rm -rf node_modules
+npm install
+```
+
+### "OpenAI API key is missing":
+- Check your `.env.local` file exists
+- Verify the key starts with `sk-`
+- Restart your development server
+
+### Firebase Auth not working:
+- Verify all Firebase config variables are set
+- Check that Google provider is enabled
+- Ensure domain is added to authorized domains
+
+### TypeScript errors:
+```bash
+# Check for build errors
+npm run build
+```
+
+## Testing the Multi-Agent System
+
+Try these test messages:
+- "I'm overwhelmed with my coursework"
+- "I had a fight with my friend"
+- "I'm anxious about my presentation tomorrow"
+
+Crisis detection test (should show safety card):
+- "I want to hurt myself"
+
+The system should show a typing effect and return a synthesis with emotional validation, a values question, and a micro-action.
